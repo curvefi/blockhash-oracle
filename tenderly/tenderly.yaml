@@ -1,0 +1,40 @@
+actions:
+  curve-finance/blockhash-oracle-keeper:
+    runtime: v2
+    sources: actions
+    dependencies: package.json
+    specs:
+      # The cycle in four parts a few minutes apart; they share one round in Storage (keeper.ts).
+      # `cycle` keeps its name and action id from when it was the whole cycle; it is the LayerZero part now.
+      cycle:
+        description: LayerZero part - reads the oracles, opens the round, island requests and onward sends
+        function: keeper:lz
+        execution_type: sequential
+        trigger:
+          type: periodic
+          periodic:
+            cron: "*/20 * * * *"
+      cre:
+        description: Chainlink part - funds the relays and triggers the CRE workflow for the round's block
+        function: keeper:cre
+        execution_type: sequential
+        trigger:
+          type: periodic
+          periodic:
+            cron: "3,23,43 * * * *"
+      native:
+        description: Native commits - Taiko commits the round's block from its own record of Ethereum
+        function: keeper:native
+        execution_type: sequential
+        trigger:
+          type: periodic
+          periodic:
+            cron: "6,26,46 * * * *"
+      headers:
+        description: Header submissions for the blocks the oracles have confirmed
+        function: keeper:headers
+        execution_type: sequential
+        trigger:
+          type: periodic
+          periodic:
+            cron: "12,32,52 * * * *"
