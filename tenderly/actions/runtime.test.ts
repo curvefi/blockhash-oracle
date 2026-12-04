@@ -191,6 +191,20 @@ describe('Env.send for real', () => {
 		expect([tx.nonce, tx.gasLimit, tx.value, tx.from, tx.chainId]).toEqual([7, 150_000n, 5n, wallet.address, 42161n])
 	})
 
+	it('refuses a send the wallet cannot pay for, says what is missing, and leaves the chain open to the next one', async () => {
+		const { world, wallet, env } = sender()
+		world.gasEstimate = 100_000n // a limit of 150,000 at 1.2 gwei: 0.00018 and the 5 wei sent
+		world.balances.arbitrum = { [wallet.address.toLowerCase()]: 10n ** 14n }
+
+		const error = await env.send('arbitrum', transfer, 'a header').catch((e) => e as Error)
+
+		expect((error as Error).message).toBe('arbitrum: a header not sent, the keeper holds 0.0001 ETH there and it needs up to 0.000180000000000005')
+		expect(world.broadcasts).toHaveLength(0)
+		world.balances.arbitrum = { [wallet.address.toLowerCase()]: 10n ** 16n }
+		await env.send('arbitrum', transfer, 'the next one')
+		expect(world.broadcasts).toHaveLength(1)
+	})
+
 	it('counts the nonce itself for the next send of the run', async () => {
 		const { world, env } = sender()
 		world.nonces.arbitrum = { latest: 7 }

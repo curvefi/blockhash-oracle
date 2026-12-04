@@ -276,6 +276,13 @@ export class Env {
 		if (estimate === null) throw new Error(`${chain}: no gas estimate`)
 		const gasLimit = tx.gasLimit ?? (estimate * 15n) / 10n
 		const fees = await this.gasPriceParams(chain)
+		// A transaction the wallet cannot pay for is taken by some nodes and then never mined: it is
+		// refused here, with what is missing, instead of waiting for a receipt that cannot come
+		const needed = value + gasLimit * ('gasPrice' in fees ? fees.gasPrice : fees.maxFeePerGas)
+		const held = await this.read(`${chain} balance`, () => provider.getBalance(this.address))
+		if (held < needed) {
+			throw new Error(`${chain}: ${label} not sent, the keeper holds ${formatEther(held)} ${this.symbol(chain)} there and it needs up to ${formatEther(needed)}`)
+		}
 		// The last mined nonce, not the pending one: a transaction an earlier run left unmined is
 		// replaced (or the node refuses this one), never joined by a second paid request behind it
 		let nonce = this.nonces.get(chain)
