@@ -38,3 +38,11 @@ actions:
           type: periodic
           periodic:
             cron: "12,32,52 * * * *"
+      probe:
+        description: Measurement only - CPU and network as a run sees them; sends nothing, to be removed
+        function: probe:run
+        execution_type: sequential
+        trigger:
+          type: periodic
+          periodic:
+            cron: "10,30,50 * * * *"
