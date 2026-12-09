@@ -28,7 +28,8 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "polygon": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -58,7 +59,8 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "monad": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -70,7 +72,8 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "gnosis": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -94,7 +97,8 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "arc": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -124,7 +128,8 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "hyperliquid": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -142,19 +147,22 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "fraxtal": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "ink": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "plasma": {
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
@@ -1601,6 +1609,62 @@
       "chain": "aurora",
       "contract_type": "HeaderVerifier",
       "address": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "optimism",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "base",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "fraxtal",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "unichain",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "ink",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "mantle",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "celo",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-09T18:56:52.731736+00:00",
+      "network_type": "mainnets",
+      "chain": "xlayer",
+      "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
     }
   ]
 }
