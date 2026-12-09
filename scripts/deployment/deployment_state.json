@@ -176,6 +176,10 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "TaikoBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+      },
+      "aurora": {
+        "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
+        "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84"
       }
     }
   },
@@ -1583,6 +1587,20 @@
       "chain": "tac",
       "contract_type": "LZBlockRelay",
       "address": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6"
+    },
+    {
+      "timestamp": "2026-12-09T16:49:11.010600+00:00",
+      "network_type": "mainnets",
+      "chain": "aurora",
+      "contract_type": "BlockOracle",
+      "address": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01"
+    },
+    {
+      "timestamp": "2026-12-09T16:49:11.010600+00:00",
+      "network_type": "mainnets",
+      "chain": "aurora",
+      "contract_type": "HeaderVerifier",
+      "address": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84"
     }
   ]
 }
