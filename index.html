@@ -107,6 +107,7 @@
         const CHAINS_URL = `${GITHUB_RAW_BASE}/scripts/chain-parse/chains.json`;
 
         const KEEPER = '0x3Fb33FDC3A8301f818B88C5a16eAD10Fe0BB41A0';
+        const EMERGENCY_DAO = '0x6d447e544D01a59cb0774763bf15526574CffFeD'; // a 5 of 9 Safe, the same on every chain
         const FREQUENCY = 7 * 24 * 3600; // every chain is refreshed once a week
         const STALE_AFTER = 2 * FREQUENCY; // the keeper alerts at two frequencies
         const BLOCK_TIME = 12;
@@ -249,7 +250,7 @@
         // Everything the page shows for one destination chain; eth is readEthereum's result
         async function readChain(name, contracts, chains, eth) {
             const chainId = chains[name]?.chain_id;
-            const names = {};
+            const names = { [EMERGENCY_DAO.toLowerCase()]: 'emergency DAO' };
             for (const [key, addr] of Object.entries(contracts)) {
                 if (COMMITTER_NAMES[key]) names[addr.toLowerCase()] = COMMITTER_NAMES[key];
             }
