@@ -8,8 +8,9 @@
         module proves an older Ethereum block from one the chain already holds, by a chain of
         block headers each holding its parent's hash, and commits it to the BlockOracle.
 
-@dev The contract importing this only says where its starting hash comes from. It must be the
-     oracle's only committer: the oracle then trusts nothing but the chain itself.
+@dev The contract importing this only says where its starting hash comes from. As the oracle's
+     only committer it makes the oracle trust nothing but the chain itself; next to bridge relays
+     it is one more vote, and counts with theirs only for the block number they vote on.
 
 @license Copyright (c) Curve.Fi, 2026 - all rights reserved
 
