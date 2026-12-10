@@ -23,6 +23,7 @@ OP_STACK_CHAINS = {
 }
 
 FORK_BLOCKS_BEHIND = 30
+ETHEREUM_RPC = "https://ethereum-rpc.publicnode.com"
 
 HEADER_FIELDS = [
     "parentHash",
@@ -90,8 +91,11 @@ def forked_env(rpc_url):
 @pytest.fixture(scope="session")
 def ethereum(drpc_api_key):
     """Ethereum itself, to compare against. MAINNET_FORK_RPC overrides the endpoint."""
-    override = os.getenv("MAINNET_FORK_RPC")
-    url = override or f"https://lb.drpc.org/ogrpc?network=ethereum&dkey={drpc_api_key}"
+    url = os.getenv("MAINNET_FORK_RPC") or (
+        f"https://lb.drpc.org/ogrpc?network=ethereum&dkey={drpc_api_key}"
+        if drpc_api_key
+        else ETHEREUM_RPC
+    )
     return Web3(Web3.HTTPProvider(url))
 
 
@@ -169,16 +173,20 @@ def live_oracle(forked_env, deployed):
 
 
 @pytest.fixture()
-def live_committer(live_oracle):
-    """OPStackBlockCommitter added to the deployed oracle by its owner, the threshold raised to 2
-    where it is lower (Fraxtal, while Chainlink does not deliver there)"""
-    owner = live_oracle.owner()
-    boa.env.set_balance(owner, 10**18)
-    with boa.env.prank(owner):
-        committer = boa.load(
-            "contracts/native/OPStackBlockCommitter.vy", live_oracle.address, L1_BLOCK
-        )
-        live_oracle.add_committer(committer.address)
-        if live_oracle.threshold() < 2:
+def deployed_committer(live_oracle, deployed):
+    """The OPStackBlockCommitter deployed on the chain, as its oracle has it today"""
+    return boa.load_partial("contracts/native/OPStackBlockCommitter.vy").at(
+        deployed["OPStackBlockCommitter"]
+    )
+
+
+@pytest.fixture()
+def live_committer(live_oracle, deployed_committer):
+    """The deployed committer with its oracle at threshold 2: raised where it is lower (Fraxtal,
+    whose second vote is to be the chain's own while Chainlink does not deliver there)"""
+    if live_oracle.threshold() < 2:
+        owner = live_oracle.owner()
+        boa.env.set_balance(owner, 10**18)
+        with boa.env.prank(owner):
             live_oracle.set_threshold(2)
-    return committer
+    return deployed_committer
