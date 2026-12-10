@@ -212,7 +212,9 @@
       "chainlink_relay": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500f01cee89e1239010d1228d",
       "native_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c1650084b71430fb2b83404021f4",
       "arbitrum_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500032429443c01f754233f50",
-      "arbitrum_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500092aa6d50136bfb71ec64b"
+      "arbitrum_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500092aa6d50136bfb71ec64b",
+      "gnosis_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500a2943ddeebe4c4d882162f",
+      "gnosis_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c165001f5d91d2d3ca344fb43b15"
     }
   },
   "deployment_history": [
