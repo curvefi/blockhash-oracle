@@ -22,7 +22,8 @@
         "MainnetBlockView": "0xb10cface00696B1390875DB2a0113B3ab99752a4",
         "MainnetViewOracle": "0xE6E4b38d6B4c659a832d6B38c45989C9EA38e584",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "ArbitrumBlockSender": "0x9a6a5e590439Ef08bDf5B2c4360F2ACc634cd985"
       },
       "unichain": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -86,13 +87,15 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "ArbitrumBlockCommitter": "0xd7a374421Ff3dAc08e91a7EBF55F2f493908e810"
       },
       "arbitrum": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "ArbitrumBlockCommitter": "0xd7a374421Ff3dAc08e91a7EBF55F2f493908e810"
       },
       "optimism": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -208,7 +211,8 @@
       "relay": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500c45fd9aa6509240e22ea31",
       "chainlink_relay": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500f01cee89e1239010d1228d",
       "native_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c1650084b71430fb2b83404021f4",
-      "arbitrum_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c165006c62fd21beca3c1977d1b6"
+      "arbitrum_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500032429443c01f754233f50",
+      "arbitrum_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500092aa6d50136bfb71ec64b"
     }
   },
   "deployment_history": [
@@ -1674,6 +1678,48 @@
       "chain": "sonic",
       "contract_type": "SonicBlockCommitter",
       "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-10T19:12:57.754979+00:00",
+      "network_type": "mainnets",
+      "chain": "ethereum",
+      "contract_type": "ArbitrumBlockSender",
+      "address": "0x14685Ca82306e7E4E474f0Fcc5a7e464613eeEA0"
+    },
+    {
+      "timestamp": "2026-12-10T19:12:57.754979+00:00",
+      "network_type": "mainnets",
+      "chain": "arbitrum",
+      "contract_type": "ArbitrumBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-10T19:12:57.754979+00:00",
+      "network_type": "mainnets",
+      "chain": "robinhood",
+      "contract_type": "ArbitrumBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-10T19:55:02.826687+00:00",
+      "network_type": "mainnets",
+      "chain": "ethereum",
+      "contract_type": "ArbitrumBlockSender",
+      "address": "0x9a6a5e590439Ef08bDf5B2c4360F2ACc634cd985"
+    },
+    {
+      "timestamp": "2026-12-10T19:55:02.826687+00:00",
+      "network_type": "mainnets",
+      "chain": "arbitrum",
+      "contract_type": "ArbitrumBlockCommitter",
+      "address": "0xd7a374421Ff3dAc08e91a7EBF55F2f493908e810"
+    },
+    {
+      "timestamp": "2026-12-10T19:55:02.826687+00:00",
+      "network_type": "mainnets",
+      "chain": "robinhood",
+      "contract_type": "ArbitrumBlockCommitter",
+      "address": "0xd7a374421Ff3dAc08e91a7EBF55F2f493908e810"
     }
   ]
 }

@@ -36,6 +36,8 @@ NATIVE_VOTERS = {
         "celo": "OPStackBlockCommitter",
         "xlayer": "OPStackBlockCommitter",
         "sonic": "SonicBlockCommitter",
+        "arbitrum": "ArbitrumBlockCommitter",
+        "robinhood": "ArbitrumBlockCommitter",
     },
     "testnets": {},
 }
