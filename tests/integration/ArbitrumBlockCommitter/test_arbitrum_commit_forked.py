@@ -6,6 +6,7 @@ impersonation. Every confirmed hash is compared with Ethereum's."""
 
 import boa
 import pytest
+from web3 import Web3
 
 EMPTY_HASH = b"\x00" * 32
 FAKE_HASH = b"\xfa" * 32
@@ -17,6 +18,18 @@ SEND_DEPTH = 300
 KEEPER_DEPTH = 90
 
 OTHERS = ["LZBlockRelay", "ChainlinkBlockRelay", "emergency DAO"]
+
+# The chain's own word on the alias of a contract on Ethereum
+ARB_SYS = "0x0000000000000000000000000000000000000064"
+ALIAS_ABI = [
+    {
+        "name": "mapL1SenderContractAddressToL2Alias",
+        "type": "function",
+        "stateMutability": "pure",
+        "inputs": [{"name": "sender", "type": "address"}, {"name": "unused", "type": "address"}],
+        "outputs": [{"name": "", "type": "address"}],
+    }
+]
 
 # boa compares the deployed code with its own build of the source and warns; the calls run the deployed code
 pytestmark = pytest.mark.filterwarnings("ignore:casted bytecode does not match")
@@ -120,6 +133,24 @@ def test_committed_block_gives_consumers_its_state_root(
     block_headers_decoder.submit_block_header(block_oracle.address, ethereum_header(block))
 
     assert block_oracle.get_state_root(block) == bytes(ethereum_block(block)["stateRoot"])
+
+
+def test_deployed_committer_is_fed_by_the_sender_deployed_on_ethereum(
+    live_committer, live_sender, on_ethereum, deployments, chain, alias_of
+):
+    """A committer built with another sender's address would take no ticket, and nothing here
+    would show it: the votes below are made as the alias the committer itself holds"""
+    recorded = deployments["ethereum"]["ArbitrumBlockSender"]
+    arb_sys = Web3(Web3.HTTPProvider(chain["rpc"])).eth.contract(address=ARB_SYS, abi=ALIAS_ABI)
+
+    assert live_committer.SENDER() == recorded
+    assert live_committer.ALIASED_SENDER() == alias_of(recorded)
+    assert (
+        arb_sys.functions.mapL1SenderContractAddressToL2Alias(recorded, recorded).call()
+        == live_committer.ALIASED_SENDER()
+    )
+    with on_ethereum():
+        assert live_sender.BLOCK_VIEW() == deployments["ethereum"]["MainnetBlockView"]
 
 
 def test_oracle_has_the_two_relays_the_emergency_dao_and_the_chain_at_threshold_two(

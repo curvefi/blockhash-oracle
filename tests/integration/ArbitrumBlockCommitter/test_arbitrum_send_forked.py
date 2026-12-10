@@ -76,20 +76,22 @@ def test_alias_is_the_one_the_chain_itself_computes(sender, chain, alias_of):
 def test_value_and_bids_reach_the_ticket_and_the_caller_is_refunded(
     send, ethereum_head, committer_on_chain
 ):
-    ticket = send(committer_on_chain, ethereum_head - 300, value=10**15, gas_limit=123_456)
+    ticket = send(committer_on_chain, ethereum_head - 300, gas_limit=123_456)
 
-    assert ticket["value"] == 10**15
+    assert ticket["value"] == ticket["cost"] + 123_456 * 10**8
     assert ticket["call_value"] == 0
     assert (ticket["gas_limit"], ticket["gas_price"]) == (123_456, 10**8)
     assert ticket["max_submission_cost"] == ticket["cost"]
     assert ticket["refunds"] == [ticket["caller"], ticket["caller"]]
 
 
-def test_value_short_of_the_costs_named_is_refused_by_the_inbox(
-    send, ethereum_head, committer_on_chain
+@pytest.mark.parametrize("extra_value", [1, -1])
+def test_value_that_is_not_exactly_the_costs_named_is_refused(
+    send, ethereum_head, committer_on_chain, extra_value
 ):
-    with pytest.raises(Exception):
-        send(committer_on_chain, ethereum_head - 300, value=10**10)
+    """More would stay with the sender's alias on the chain, less the Inbox would refuse"""
+    with pytest.raises(Exception, match="Value is not the costs named"):
+        send(committer_on_chain, ethereum_head - 300, extra_value=extra_value)
 
 
 @pytest.mark.parametrize("depth", [64, 8192])

@@ -243,11 +243,12 @@ def send(on_ethereum, sender, chain, inbox):
     """Send a block through the chain's real Inbox on the fork of Ethereum. Returns what the
     Inbox and the Bridge logged: who the chain will run the ticket as, to whom, and the call."""
 
-    def send_block(committer, block_number, value=10**15, gas_limit=150_000, gas_price=10**8):
+    def send_block(committer, block_number, extra_value=0, gas_limit=150_000, gas_price=10**8):
         with on_ethereum():
             caller = boa.env.generate_address()
             boa.env.set_balance(caller, 10**18)
             cost = 50 * inbox.calculateRetryableSubmissionFee(68, 10**9)
+            value = cost + gas_limit * gas_price + extra_value
             with boa.env.prank(caller):
                 number = sender.send(
                     chain["inbox"], committer, block_number, cost, gas_limit, gas_price, value=value
@@ -303,18 +304,17 @@ def live_oracle(forked_env, deployed):
 
 
 @pytest.fixture()
-def live_committer(live_oracle, deployed, sender):
-    """ArbitrumBlockCommitter as a committer of the deployed oracle: the one the deployment record
-    names once there is one, until then a fresh one added by the oracle's owner"""
-    if "ArbitrumBlockCommitter" in deployed:
-        return boa.load_partial("contracts/native/ArbitrumBlockCommitter.vy").at(
-            deployed["ArbitrumBlockCommitter"]
+def live_committer(live_oracle, deployed):
+    """The ArbitrumBlockCommitter deployed on the chain, as its oracle has it today"""
+    return boa.load_partial("contracts/native/ArbitrumBlockCommitter.vy").at(
+        deployed["ArbitrumBlockCommitter"]
+    )
+
+
+@pytest.fixture()
+def live_sender(on_ethereum, deployments):
+    """The ArbitrumBlockSender deployed on Ethereum, on the fork of it"""
+    with on_ethereum():
+        return boa.load_partial("contracts/native/ArbitrumBlockSender.vy").at(
+            deployments["ethereum"]["ArbitrumBlockSender"]
         )
-    owner = live_oracle.owner()
-    boa.env.set_balance(owner, 10**18)
-    with boa.env.prank(owner):
-        committer = boa.load(
-            "contracts/native/ArbitrumBlockCommitter.vy", live_oracle.address, sender.address
-        )
-        live_oracle.add_committer(committer.address)
-    return committer

@@ -69,11 +69,37 @@ def test_all_the_value_goes_into_the_ticket(sender, block_view, inbox, committer
     block_view.set_block(BLOCK, BLOCK_HASH)
 
     with boa.env.prank(caller):
-        _send(sender, inbox, committer_on_chain, value=VALUE + 12345)
+        _send(sender, inbox, committer_on_chain)
 
-    assert inbox.last().value == VALUE + 12345
+    assert inbox.last().value == VALUE
     assert boa.env.get_balance(sender.address) == 0
-    assert boa.env.get_balance(inbox.address) == VALUE + 12345
+    assert boa.env.get_balance(inbox.address) == VALUE
+
+
+@pytest.mark.parametrize("value", [VALUE + 1, VALUE - 1, 0, 10 * VALUE])
+def test_value_that_is_not_exactly_the_costs_named_is_refused(
+    sender, block_view, inbox, committer_on_chain, caller, value
+):
+    """The chain refunds what it does not spend of the costs named; anything sent above them it
+    would leave with the sender's alias, where nobody could take it"""
+    block_view.set_block(BLOCK, BLOCK_HASH)
+
+    with boa.env.prank(caller):
+        with boa.reverts("Value is not the costs named"):
+            _send(sender, inbox, committer_on_chain, value=value)
+
+    assert inbox.count() == 0
+    assert boa.env.get_balance(caller) == 10**18
+
+
+def test_costs_too_large_to_add_up_revert(sender, block_view, inbox, committer_on_chain, caller):
+    block_view.set_block(BLOCK, BLOCK_HASH)
+
+    with boa.env.prank(caller):
+        with boa.reverts():
+            sender.send(inbox.address, committer_on_chain, BLOCK, 1, 2**255, 2, value=1)
+
+    assert inbox.count() == 0
 
 
 def test_what_is_left_over_is_refunded_to_the_caller_by_default(

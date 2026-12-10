@@ -184,7 +184,9 @@ def test_what_the_sender_sends_is_what_the_committer_takes(
     """The two halves joined by hand: the ticket's call, run on the chain from the sender's alias"""
     block_view.set_block(BLOCK, BLOCK_HASH)
     boa.env.set_balance(boa.env.eoa, 10**18)
-    sender.send(inbox.address, committer.address, BLOCK, 1, 150_000, 10**8, value=10**15)
+    sender.send(
+        inbox.address, committer.address, BLOCK, 1, 150_000, 10**8, value=1 + 150_000 * 10**8
+    )
     ticket = inbox.last()
     assert ticket.to == committer.address
 

@@ -11,10 +11,13 @@
      contract on Ethereum and tells the callee which contract sent it. This contract reads a
      block's hash from the MainnetBlockView and sends it as a retryable ticket through the chain's
      Inbox; the ArbitrumBlockCommitter there takes it from this contract alone.
-     Anyone may call, for any chain: the caller picks the block, the chain and what to pay, never
-     the hash. Nothing is stored and nobody owns this contract.
+     Anyone may call, for any Arbitrum chain that takes its fees in ETH: the caller picks the
+     block, the chain and what to pay, never the hash. Nothing is stored and nobody owns this
+     contract.
      A ticket the chain does not run at the gas price offered is not lost: anyone can redeem it
      there for seven days.
+     The caller names the Inbox, and this contract knows none: a SendBlock event tells of a
+     ticket only where its inbox is the chain's own.
 
 @license Copyright (c) Curve.Fi, 2026 - all rights reserved
 
@@ -72,9 +75,10 @@ def send(
 ) -> uint256:
     """
     @notice Send the hash of an Ethereum block to a committer on an Arbitrum chain
-    @dev The value sent must cover `_max_submission_cost + _gas_limit * _max_fee_per_gas`, or
-         the Inbox reverts; all of it goes into the ticket, and what the chain does not spend it
-         credits to `_refund` there.
+    @dev The value sent must be exactly `_max_submission_cost + _gas_limit * _max_fee_per_gas`.
+         What the chain does not spend of those two it credits to `_refund` there. Anything sent
+         above them it would leave with this contract's alias, out of anyone's reach, so it is
+         refused here.
     @param _inbox The chain's Inbox on Ethereum
     @param _committer ArbitrumBlockCommitter on that chain
     @param _block_number The Ethereum block, 65 to 8191 blocks old; 0 for the newest allowed
@@ -86,6 +90,10 @@ def send(
                    a contract's address is taken as its alias there
     @return Number of the ticket in the Inbox
     """
+    assert (
+        msg.value == _max_submission_cost + _gas_limit * _max_fee_per_gas
+    ), "Value is not the costs named"
+
     block_number: uint256 = 0
     block_hash: bytes32 = empty(bytes32)
     block_number, block_hash = staticcall BLOCK_VIEW.get_blockhash(_block_number, False)
