@@ -35,6 +35,7 @@ NATIVE_VOTERS = {
         "mantle": "OPStackBlockCommitter",
         "celo": "OPStackBlockCommitter",
         "xlayer": "OPStackBlockCommitter",
+        "sonic": "SonicBlockCommitter",
     },
     "testnets": {},
 }

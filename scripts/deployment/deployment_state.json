@@ -53,7 +53,8 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "SonicBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
       },
       "base": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -1664,6 +1665,13 @@
       "network_type": "mainnets",
       "chain": "xlayer",
       "contract_type": "OPStackBlockCommitter",
+      "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+    },
+    {
+      "timestamp": "2026-12-10T17:51:10.002599+00:00",
+      "network_type": "mainnets",
+      "chain": "sonic",
+      "contract_type": "SonicBlockCommitter",
       "address": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
     }
   ]
