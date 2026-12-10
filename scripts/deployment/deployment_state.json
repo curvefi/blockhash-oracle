@@ -207,7 +207,8 @@
       "header_verifier": "1e554f5a9f3b9302df65bcd3fce390a842a1c165004a63461fcccffd22f59b49",
       "relay": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500c45fd9aa6509240e22ea31",
       "chainlink_relay": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500f01cee89e1239010d1228d",
-      "native_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c1650084b71430fb2b83404021f4"
+      "native_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c1650084b71430fb2b83404021f4",
+      "arbitrum_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c165006c62fd21beca3c1977d1b6"
     }
   },
   "deployment_history": [
