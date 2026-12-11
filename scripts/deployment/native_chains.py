@@ -40,6 +40,7 @@ NATIVE_VOTERS = {
         "robinhood": "ArbitrumBlockCommitter",
         "gnosis": "GnosisBlockCommitter",
         "polygon": "PolygonBlockCommitter",
+        "plumephoenix": "ArbitrumBlockCommitter",
     },
     "testnets": {},
 }
