@@ -23,7 +23,8 @@
         "MainnetViewOracle": "0xE6E4b38d6B4c659a832d6B38c45989C9EA38e584",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
         "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
-        "ArbitrumBlockSender": "0x9a6a5e590439Ef08bDf5B2c4360F2ACc634cd985"
+        "ArbitrumBlockSender": "0x9a6a5e590439Ef08bDf5B2c4360F2ACc634cd985",
+        "GnosisBlockSender": "0xA10cf48B94A0576DcDb2881382F777416a1EE0Bc"
       },
       "unichain": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -81,7 +82,8 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "GnosisBlockCommitter": "0xE5515C8E213Cce4cB18Ca27a724bcc3A3a9148A0"
       },
       "robinhood": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -1722,6 +1724,20 @@
       "chain": "robinhood",
       "contract_type": "ArbitrumBlockCommitter",
       "address": "0xd7a374421Ff3dAc08e91a7EBF55F2f493908e810"
+    },
+    {
+      "timestamp": "2026-12-10T21:47:21.009637+00:00",
+      "network_type": "mainnets",
+      "chain": "ethereum",
+      "contract_type": "GnosisBlockSender",
+      "address": "0xA10cf48B94A0576DcDb2881382F777416a1EE0Bc"
+    },
+    {
+      "timestamp": "2026-12-10T21:47:21.009637+00:00",
+      "network_type": "mainnets",
+      "chain": "gnosis",
+      "contract_type": "GnosisBlockCommitter",
+      "address": "0xE5515C8E213Cce4cB18Ca27a724bcc3A3a9148A0"
     }
   ]
 }

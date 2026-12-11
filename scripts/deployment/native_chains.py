@@ -38,6 +38,7 @@ NATIVE_VOTERS = {
         "sonic": "SonicBlockCommitter",
         "arbitrum": "ArbitrumBlockCommitter",
         "robinhood": "ArbitrumBlockCommitter",
+        "gnosis": "GnosisBlockCommitter",
     },
     "testnets": {},
 }
