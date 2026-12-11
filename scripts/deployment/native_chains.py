@@ -1,5 +1,6 @@
 """Native chains keep their own record of Ethereum, so they need neither bridge: a committer
-contract there reads that record and is the oracle's only committer, and no relay is deployed.
+contract there reads that record and no relay is deployed. The oracle there lists that committer
+and the emergency committer below at threshold 1, so either of the two confirms a block alone.
 
 One table for deploy.ipynb, config.ipynb and set_dvn.ipynb, so the three cannot disagree on which
 chains are native. "committer" names the contract under contracts/native/, "args" are its
