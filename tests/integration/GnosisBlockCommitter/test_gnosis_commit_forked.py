@@ -17,9 +17,8 @@ FAKE_HASH = b"\xfa" * 32
 # The emergency DAO's Safe, a committer on every chain
 EMERGENCY_DAO = "0x6d447e544D01a59cb0774763bf15526574CffFeD"
 MIN_GAS_LIMIT = 300_000
-# Votes a block needs on Gnosis today. One: the Chainlink relay alone confirms a block there, and so
-# would this committer once listed. To be 2 once a round has shown this committer's vote arriving.
-LIVE_THRESHOLD = 1
+# Votes a block needs on Gnosis: no committer confirms a block alone there
+LIVE_THRESHOLD = 2
 SEND_DEPTH = 300
 COMMIT = keccak(b"commit(uint256,bytes32)")[:4]
 
@@ -64,13 +63,8 @@ def chain_votes(live_committer, live_sender, send, deliver, round_block):
 
 @pytest.fixture()
 def at_threshold_two(live_oracle):
-    """The deployed oracle with its threshold raised to 2, as it is meant to be once this
-    committer's vote has been seen arriving: today one rail confirms a block alone there"""
-    if live_oracle.threshold() < 2:
-        owner = live_oracle.owner()
-        boa.env.set_balance(owner, 10**18)
-        with boa.env.prank(owner):
-            live_oracle.set_threshold(2)
+    """The deployed oracle, which needs two votes for a block"""
+    assert live_oracle.threshold() == LIVE_THRESHOLD
     return live_oracle
 
 
@@ -246,21 +240,6 @@ def test_deployed_oracle_has_the_chainlink_relay_the_emergency_dao_and_the_chain
     assert live_committer.BRIDGE() == home_bridge.address
 
 
-def test_at_todays_threshold_one_vote_confirms_a_block(
-    live_oracle, live_committer, chain_votes, round_block
-):
-    """The oracle as it is, nothing raised. While this holds, the bridge's validators alone can
-    confirm a block on Gnosis, as the Chainlink relay alone can: listing this committer makes
-    Gnosis safer only together with the threshold of 2"""
-    number, block_hash = round_block
-    assert live_oracle.threshold() == LIVE_THRESHOLD
-
-    chain_votes()
-
-    confirms = LIVE_THRESHOLD == 1
-    assert live_oracle.get_block_hash(number) == (block_hash if confirms else EMPTY_HASH)
-
-
 def test_at_threshold_two_the_chain_alone_confirms_nothing(
     at_threshold_two, live_committer, chain_votes, round_block
 ):
@@ -293,7 +272,7 @@ def test_at_threshold_two_the_chain_and_one_other_committer_confirm_ethereums_ha
 def test_at_threshold_two_the_rail_with_a_wrong_hash_does_not_confirm_it_with_the_chain(
     at_threshold_two, live_committer, chain_votes, round_block, others
 ):
-    """What one rail alone can do today: at threshold 1 its vote is the block's hash"""
+    """What one rail alone could do at threshold 1, where its vote was the block's hash"""
     number, block_hash = round_block
 
     _vote(at_threshold_two, others["ChainlinkBlockRelay"], number, FAKE_HASH)
