@@ -197,7 +197,8 @@
       },
       "aurora": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
-        "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84"
+        "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
+        "AuroraBlockCommitter": "0xda4B838a5B04eA850a2D9Dd4C02F201BC04e76cf"
       }
     }
   },
@@ -224,7 +225,8 @@
       "polygon_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c1650012bd77266d07d32c8f93e7",
       "polygon_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500c17cfaf64370c4c8a1b314",
       "arbitrum_token_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500b3de35cdde3fde86b354c1",
-      "plume_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500c308eb8a20bcf6c400b0a6"
+      "plume_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500c308eb8a20bcf6c400b0a6",
+      "aurora_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c1650047825468f6fbb90ee5d15a"
     }
   },
   "deployment_history": [
@@ -1774,6 +1776,13 @@
       "chain": "plumephoenix",
       "contract_type": "ArbitrumBlockCommitter",
       "address": "0x6Cb6bEfC127DB761d8b4edCa72df6ADC2d0ef433"
+    },
+    {
+      "timestamp": "2026-12-13T00:24:00.000000+00:00",
+      "network_type": "mainnets",
+      "chain": "aurora",
+      "contract_type": "AuroraBlockCommitter",
+      "address": "0xda4B838a5B04eA850a2D9Dd4C02F201BC04e76cf"
     }
   ]
 }

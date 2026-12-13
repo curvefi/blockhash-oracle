@@ -19,6 +19,13 @@ NATIVE_CHAINS = {
                 "0x1670000000000000000000000000000000010001",  # anchor
             ],
         },
+        "aurora": {
+            "committer": "AuroraBlockCommitter",
+            "args": [
+                "client-eth2.bridge.near",  # NEAR's light client of Ethereum
+                "0xC42C30aC6Cc15faC9bD938618BcaA1a1FaE8501d",  # wNEAR, as Aurora's engine names it
+            ],
+        },
     },
     "testnets": {},
 }
