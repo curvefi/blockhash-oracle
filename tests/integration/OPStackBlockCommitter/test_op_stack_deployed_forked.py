@@ -16,9 +16,9 @@ KEEPER_DEPTH = 90
 OTHERS = ["LZBlockRelay", "ChainlinkBlockRelay", "emergency DAO"]
 L1_BLOCK = "0x4200000000000000000000000000000000000015"
 
-# Votes a block needs today. Fraxtal stays at 1 on purpose until a round has shown the chain's own
-# vote beside LayerZero's: Chainlink does not deliver there, so at 2 nothing would confirm before
-LIVE_THRESHOLD = {"fraxtal": 1}
+# Votes a block needs today, on every OP Stack chain: Fraxtal was raised on 2026-12-15, its two
+# votes being the chain's own and LayerZero's (Chainlink does not deliver there)
+LIVE_THRESHOLD = 2
 
 # boa compares the deployed code with its own build of the source and warns; the calls run the deployed code
 pytestmark = pytest.mark.filterwarnings("ignore:casted bytecode does not match")
@@ -69,20 +69,20 @@ def test_deployed_committer_reads_this_oracle_and_the_chains_own_record(
     assert deployed_committer.L1_BLOCK() == L1_BLOCK
 
 
-def test_threshold_is_two_everywhere_but_fraxtal(live_oracle, op_stack_chain):
-    assert live_oracle.threshold() == LIVE_THRESHOLD.get(op_stack_chain, 2)
+def test_threshold_is_two_everywhere(live_oracle):
+    assert live_oracle.threshold() == LIVE_THRESHOLD
 
 
-def test_at_todays_threshold_the_chain_alone_confirms_only_on_fraxtal(
-    live_oracle, deployed_committer, latest_block, ethereum_headers, round_block, op_stack_chain
+def test_at_todays_threshold_the_chain_alone_confirms_nothing(
+    live_oracle, deployed_committer, latest_block, ethereum_headers, round_block
 ):
-    """The oracle as it is, nothing raised: one vote is enough only where the threshold is 1"""
+    """The oracle as it is, nothing raised: a commit of the deployed committer is one vote"""
     number, block_hash = round_block
 
     deployed_committer.commit(ethereum_headers(latest_block, KEEPER_DEPTH))
 
-    confirms = LIVE_THRESHOLD.get(op_stack_chain, 2) == 1
-    assert live_oracle.get_block_hash(number) == (block_hash if confirms else EMPTY_HASH)
+    assert live_oracle.committer_votes(deployed_committer.address, number) == block_hash
+    assert live_oracle.get_block_hash(number) == EMPTY_HASH
 
 
 def test_chain_alone_confirms_nothing(live_oracle, live_committer, chain_votes, round_block):

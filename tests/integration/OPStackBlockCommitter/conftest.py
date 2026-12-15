@@ -182,11 +182,6 @@ def deployed_committer(live_oracle, deployed):
 
 @pytest.fixture()
 def live_committer(live_oracle, deployed_committer):
-    """The deployed committer with its oracle at threshold 2: raised where it is lower (Fraxtal,
-    whose second vote is to be the chain's own while Chainlink does not deliver there)"""
-    if live_oracle.threshold() < 2:
-        owner = live_oracle.owner()
-        boa.env.set_balance(owner, 10**18)
-        with boa.env.prank(owner):
-            live_oracle.set_threshold(2)
+    """The deployed committer, its oracle at the threshold 2 every OP Stack chain has"""
+    assert live_oracle.threshold() == 2
     return deployed_committer
