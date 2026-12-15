@@ -288,7 +288,7 @@ The `scripts/deployment` directory contains scripts for deploying and configurin
 
 -   **Example Scripts**: `/scripts/deployment/`
 -   **Contract Source Code**: `/contracts/`
--   **Security Audit**: `/report/`
+-   **Security Audit**: `/audits/`, ChainSecurity's report on this repo at commit `83e2756`. `BlockhashRequestHub.vy`, `MainnetViewOracle.vy` and the native committers are outside its scope.
 
 ## 11. License
 
