@@ -8,9 +8,10 @@
         Ethereum over the chain's own bridge.
 
 @dev The ArbitrumBlockSender on Ethereum reads a block's hash there and sends it as a retryable
-     ticket. The chain runs the ticket as a call from that contract's alias, the sender's address
-     plus a fixed offset, which nothing but a message of that contract through the bridge can
-     call from. So this contract takes a hash from that one caller, and whoever redeems a ticket
+     ticket; for a chain that takes its fees in a token it is the ArbitrumTokenBlockSender. The
+     chain runs the ticket as a call from that contract's alias, the sender's address plus a
+     fixed offset, which nothing but a message of that contract through the bridge can call
+     from. So this contract takes a hash from that one caller, and whoever redeems a ticket
      changes nothing in it.
 
 @license Copyright (c) Curve.Fi, 2026 - all rights reserved
@@ -35,7 +36,7 @@ ALIASED_SENDER: public(immutable(address))
 def __init__(_block_oracle: address, _sender: address):
     """
     @param _block_oracle BlockOracle on this chain, which must list this contract as a committer
-    @param _sender ArbitrumBlockSender on Ethereum
+    @param _sender ArbitrumBlockSender or ArbitrumTokenBlockSender on Ethereum, one for a committer
     """
     assert _block_oracle != empty(address), "Invalid block oracle"
     assert _sender != empty(address), "Invalid sender"
@@ -50,7 +51,7 @@ def __init__(_block_oracle: address, _sender: address):
 @external
 def commit(_block_number: uint256, _block_hash: bytes32) -> (uint256, bytes32):
     """
-    @notice Commit an Ethereum block hash sent by the ArbitrumBlockSender
+    @notice Commit an Ethereum block hash sent by the sender on Ethereum
     @dev Committing a block twice is a no-op. Above the oracle's threshold 1 this is a vote: the
          block applies once enough committers agree.
     @param _block_number The Ethereum block
