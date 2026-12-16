@@ -28,6 +28,11 @@ def slot_key(block_number):
     return keccak((block_number % WINDOW).to_bytes(32, "big"))
 
 
+def neighbour_of(key, shared):
+    """A key with the first `shared` nibbles of `key` and another one after them"""
+    return (int.from_bytes(key, "big") ^ (1 << (4 * (63 - shared)))).to_bytes(32, "big")
+
+
 def header_of(number, extra=b""):
     """A block header with every field a real one has since Prague, and nothing real in them but
     the number"""
@@ -44,9 +49,19 @@ class EthereumState:
     some other accounts, holding the hashes of the headers of `blocks`.
 
     `headers` replaces the header of a block, `hashes` the hash the history holds for it, `stored`
-    its raw storage value, `account` the history contract's raw account."""
+    its raw storage value, `account` the history contract's raw account. `branches` puts that
+    account under so many branch nodes, by accounts that share ever more of its path."""
 
-    def __init__(self, blocks, headers=None, hashes=None, accounts=20, stored=None, account=None):
+    def __init__(
+        self,
+        blocks,
+        headers=None,
+        hashes=None,
+        accounts=20,
+        stored=None,
+        account=None,
+        branches=0,
+    ):
         self.headers = {number: header_of(number) for number in blocks}
         self.headers.update(headers or {})
         self.hashes = {number: keccak(header) for number, header in self.headers.items()}
@@ -64,6 +79,10 @@ class EthereumState:
         entries[keccak(HISTORY)] = account or rlp.encode(
             [1, 0, self.storage.root_hash, keccak(b"history contract code")]
         )
+        for shared in range(branches):
+            entries[neighbour_of(keccak(HISTORY), shared)] = rlp.encode(
+                [0, 1, keccak(b"storage"), keccak(b"")]
+            )
         self.tree = tree_of(entries)
         self.root = self.tree.root_hash
 

@@ -13,7 +13,7 @@ OTHER_HASH = b"\xbd" * 32
 MIN_DEPTH = 64
 # Block hashes Ethereum's history contract keeps
 WINDOW = 8191
-MAX_NODES = 16
+MAX_NODES = 24
 # The latest Ethereum block the mock StateOracle reports
 LATEST_BLOCK = 26_600_385
 BLOCK = LATEST_BLOCK - 90
@@ -196,6 +196,16 @@ def test_trees_of_any_size_prove_the_block(committer, gateway_holds, blocks, acc
     """From a history contract holding one hash in a state of one account, to a full one"""
     held = range(BLOCK, BLOCK - blocks, -1)
     state = gateway_holds(LATEST_BLOCK, held, accounts=accounts)
+
+    assert committer.commit(*state.args(BLOCK)) == (BLOCK, state.hashes[BLOCK])
+
+
+def test_history_account_under_as_many_nodes_as_a_proof_carries_is_committed(
+    committer, gateway_holds
+):
+    """Anyone can put nodes above the account, with accounts that share its path"""
+    state = gateway_holds(LATEST_BLOCK, NEIGHBOURS, accounts=0, branches=MAX_NODES - 1)
+    assert len(state.proofs(BLOCK)[0]) == MAX_NODES
 
     assert committer.commit(*state.args(BLOCK)) == (BLOCK, state.hashes[BLOCK])
 

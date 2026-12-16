@@ -22,7 +22,9 @@
 
 # A full branch node: sixteen child hashes and an empty value
 NODE_SIZE: constant(uint256) = 532
-MAX_NODES: constant(uint256) = 16
+# The history contract's account is under 7 nodes today. Accounts that share its path put more
+# above it, each at 16 times the work of the one before: one past this bound takes 2**92 hashes
+MAX_NODES: constant(uint256) = 24
 
 # EIP-2935: the hash of block n is at slot n % 8191 from block n + 1 until block n + 8191
 HISTORY_SERVE_WINDOW: constant(uint256) = 8191

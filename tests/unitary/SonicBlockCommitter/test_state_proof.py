@@ -10,7 +10,7 @@ from eth_utils import keccak
 from trie import HexaryTrie
 
 NODE_SIZE = 532
-MAX_NODES = 16
+MAX_NODES = 24
 HASH = b"\xab" * 32
 
 
@@ -61,6 +61,22 @@ def test_keys_with_a_common_stretch_of_path_prove_their_values(harness, shared_n
         proof = proof_of(tree, key)
         assert any(len(rlp.decode(node)) == 2 for node in proof[:-1]), "no extension node"
         assert harness.proven_value(tree.root_hash, key, proof) == entries[key]
+
+
+def test_key_under_as_many_nodes_as_a_proof_carries_proves_its_value(harness):
+    """A branch node for every nibble of its path another key shares up to there"""
+    base = int.from_bytes(keccak(b"key"), "big")
+    entries = {
+        (base ^ (1 << (4 * (63 - shared)))).to_bytes(32, "big"): bytes([shared]) * 40
+        for shared in range(MAX_NODES - 1)
+    }
+    key = base.to_bytes(32, "big")
+    entries[key] = b"\xff" * 40
+    tree = tree_of(entries)
+    proof = proof_of(tree, key)
+    assert len(proof) == MAX_NODES
+
+    assert harness.proven_value(tree.root_hash, key, proof) == entries[key]
 
 
 @pytest.mark.parametrize("count", [1, 2, 17, 300])
