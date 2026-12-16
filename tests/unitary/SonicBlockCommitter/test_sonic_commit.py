@@ -1,10 +1,13 @@
 """Unit tests for SonicBlockCommitter.commit against a mock StateOracle and a state tree built the
 way Ethereum builds its own."""
 
+import json
+from pathlib import Path
+
 import boa
 import pytest
 import rlp
-from eth_utils import keccak
+from eth_utils import decode_hex, keccak
 
 EMPTY_ADDRESS = boa.eval("empty(address)")
 EMPTY_HASH = b"\x00" * 32
@@ -19,6 +22,10 @@ LATEST_BLOCK = 26_600_385
 BLOCK = LATEST_BLOCK - 90
 # Blocks whose hashes fill the history contract around the one committed
 NEIGHBOURS = range(LATEST_BLOCK - 300, LATEST_BLOCK)
+# A proof a mainnet node gave for the real history contract, and the header of the block proven
+RECORDED = json.loads(
+    (Path(__file__).parents[2] / "fixtures" / "ethereum_history_proof.json").read_text()
+)
 
 
 def _commits(committer):
@@ -198,6 +205,18 @@ def test_trees_of_any_size_prove_the_block(committer, gateway_holds, blocks, acc
     state = gateway_holds(LATEST_BLOCK, held, accounts=accounts)
 
     assert committer.commit(*state.args(BLOCK)) == (BLOCK, state.hashes[BLOCK])
+
+
+def test_block_proven_by_a_mainnet_node_is_committed(committer, block_oracle, state_oracle):
+    """Ethereum's own trees and header, which nothing here built"""
+    block, block_hash = RECORDED["blockNumber"], decode_hex(RECORDED["blockHash"])
+    state_oracle.set_state(RECORDED["stateNumber"], decode_hex(RECORDED["stateRoot"]))
+    proofs = [
+        [decode_hex(node) for node in RECORDED[key]] for key in ("accountProof", "storageProof")
+    ]
+
+    assert committer.commit(decode_hex(RECORDED["header"]), *proofs) == (block, block_hash)
+    assert block_oracle.get_block_hash(block) == block_hash
 
 
 def test_history_account_under_as_many_nodes_as_a_proof_carries_is_committed(
