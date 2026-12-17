@@ -66,7 +66,8 @@
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
         "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
-        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924"
+        "OPStackBlockCommitter": "0xC4AaAC5401217ED5D1a687d497a129e16d24c924",
+        "BlockhashRequestHub": "0x3D9Cec26933C5823d7FE248424F69f30dB5ae418"
       },
       "monad": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -119,13 +120,15 @@
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "BlockhashRequestHub": "0x3D9Cec26933C5823d7FE248424F69f30dB5ae418"
       },
       "bsc": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
         "HeaderVerifier": "0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84",
         "LZBlockRelay": "0x33469c70fda0A73B5B06E9d857Ba396f869767A6",
-        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D"
+        "ChainlinkBlockRelay": "0xee63829A17ABe779Bfed08769B8e2D4c5578066D",
+        "BlockhashRequestHub": "0x3D9Cec26933C5823d7FE248424F69f30dB5ae418"
       },
       "etherlink": {
         "BlockOracle": "0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01",
@@ -227,7 +230,8 @@
       "arbitrum_token_sender": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500b3de35cdde3fde86b354c1",
       "plume_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c16500c308eb8a20bcf6c400b0a6",
       "aurora_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c1650047825468f6fbb90ee5d15a",
-      "sonic_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c165005d3aa120bcad3067e49bc6"
+      "sonic_committer": "1e554f5a9f3b9302df65bcd3fce390a842a1c165005d3aa120bcad3067e49bc6",
+      "request_hub": "1e554f5a9f3b9302df65bcd3fce390a842a1c165004b5b54fc529ee2feb1626d"
     }
   },
   "deployment_history": [
@@ -1791,6 +1795,27 @@
       "chain": "sonic",
       "contract_type": "SonicBlockCommitter",
       "address": "0x40f735f4a388720903ae59DE0d148EEf5878d4EB"
+    },
+    {
+      "timestamp": "2026-12-17T17:56:53.000000+00:00",
+      "network_type": "mainnets",
+      "chain": "avalanche",
+      "contract_type": "BlockhashRequestHub",
+      "address": "0x3D9Cec26933C5823d7FE248424F69f30dB5ae418"
+    },
+    {
+      "timestamp": "2026-12-17T17:56:58.000000+00:00",
+      "network_type": "mainnets",
+      "chain": "bsc",
+      "contract_type": "BlockhashRequestHub",
+      "address": "0x3D9Cec26933C5823d7FE248424F69f30dB5ae418"
+    },
+    {
+      "timestamp": "2026-12-17T17:57:00.000000+00:00",
+      "network_type": "mainnets",
+      "chain": "base",
+      "contract_type": "BlockhashRequestHub",
+      "address": "0x3D9Cec26933C5823d7FE248424F69f30dB5ae418"
     }
   ]
 }
