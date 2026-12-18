@@ -141,7 +141,7 @@ Ethereum, Arbitrum, Arc, Aurora, Avalanche, Base, BSC, Celo, Etherlink, Fraxtal,
 
 ### Trust Assumptions
 
--   **Owner**: Manages committers and thresholds. It is the deployer key today and is to be handed over to the Curve DAO.
+-   **Owner**: Manages committers and thresholds. It is the Curve DAO: its cross-chain ownership agent (`0xdB087A84eE5b1480857e0Fd29C4c6ECC3FE47238`) owns the oracle and relays on every destination chain, its ownership agent (`0x40907540d8a6C65c637785e8f8B742ae6b0b9968`) the relays on Ethereum, so every change is a DAO vote.
 -   **LayerZero**: LayerZero is trusted for message delivery and the `lzRead` functionality.
 -   **Chainlink and native bridges**: The CRE workflow with CCIP, and each chain's own bridge, are trusted for the votes they deliver.
 -   **Threshold Security**: The system requires a threshold of committers to agree on a block hash before it is confirmed.
