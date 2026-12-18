@@ -6,43 +6,50 @@
 
 The Curve Block Oracle is a decentralized system for securely providing Ethereum mainnet block hashes and state roots to other blockchain networks. This enables permissionless storage proofs and cross-chain verification of Ethereum state, which is essential for a variety of use cases, including cross-chain governance, bridge security, and DeFi protocols.
 
-The system is designed to be highly reliable and secure, leveraging a multi-committer consensus mechanism and LayerZero's cross-chain messaging protocol. It is currently deployed on over 20 EVM-compatible chains.
+The system is designed to be highly reliable and secure, with several independent rails delivering each hash (LayerZero, Chainlink CRE with CCIP, and a chain's own bridge where it has one) and a multi-committer consensus mechanism confirming it. It is currently deployed on over 20 EVM-compatible chains.
 
 ## 2. Key Features
 
 - **Permissionless Access**: Anyone can use the oracle to verify Ethereum state on supported chains.
 - **Multi-Chain Support**: Deployed across a wide range of EVM-compatible chains.
 - **Decentralized Security**: Utilizes a multi-committer consensus mechanism with threshold validation to ensure the integrity of block data.
-- **LayerZero Integration**: Leverages LayerZero for secure and efficient cross-chain messaging.
+- **Independent Rails**: LayerZero, Chainlink and native bridges each deliver the hash; a block is confirmed once enough of them agree.
 - **Storage Proof Ready**: Provides the necessary block hashes and state roots for Ethereum storage proofs.
 - **Resilient Design**: The system is designed to be resilient to reorgs and other network disruptions.
 
 ## 3. System Architecture
 
-The Curve Block Oracle consists of four main smart contracts:
+The Curve Block Oracle consists of these contracts:
 
 1.  **`MainnetBlockView`** (Ethereum only):
     -   **Address**: `0xb10cface00696B1390875DB2a0113B3ab99752a4`
     -   Provides access to historical block hashes on the Ethereum mainnet.
     -   To prevent reorg-related issues, it only returns hashes for blocks that are at least 65 blocks old.
-    -   This contract is called off-chain via LayerZero's `lzRead` functionality.
+    -   Read through LayerZero's `lzRead` and by the Chainlink CRE workflow. `MainnetViewOracle` serves it to the relays deployed on Ethereum.
 
 2.  **`BlockOracle`** (All supported chains):
-    -   **Address**: `0xb10cface698eBbEeda6Fd1aC3e1687a8a3f5c5Df`
+    -   **Address**: `0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01`
     -   Stores confirmed block hashes and decoded block headers.
-    -   Uses a threshold-based consensus mechanism to validate block data. Currently, the threshold is set to 1, with `LZBlockRelay` as the sole committer.
+    -   Uses a threshold-based consensus mechanism to validate block data; see Current Configuration for the committers and thresholds.
     -   Once confirmed, a block hash changes only through the owner's `admin_apply_block`.
 
 3.  **`LZBlockRelay`** (All supported chains):
-    -   **Address**: `0xfacefeed69e0eb9dB6Ad8Cb0883fC45Df7561Dc2`
+    -   **Address**: `0x33469c70fda0A73B5B06E9d857Ba396f869767A6`
     -   Handles cross-chain messaging via LayerZero.
     -   Commits block hashes to the `BlockOracle`.
     -   Supports read-enabled chains for direct queries to Ethereum.
 
 4.  **`HeaderVerifier`** (All supported chains):
-    -   **Address**: `0xb10CdEc0dE69a227307053bEbBFd80864B71ec27`
+    -   **Address**: `0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84`
     -   Decodes RLP-encoded Ethereum block headers.
     -   Extracts key information, such as the state root, parent hash, and other fields.
+
+5.  **`ChainlinkBlockRelay`** (Chains with CCIP):
+    -   **Address**: `0xee63829A17ABe779Bfed08769B8e2D4c5578066D`
+    -   Commits the block hash a Chainlink CRE workflow reports, and forwards it to other chains over CCIP.
+
+6.  **Native committers** (`contracts/native/`, chains with their own route to Ethereum):
+    -   Commit the Ethereum block hash obtained through the chain's own bridge or light client. Addresses are in `scripts/deployment/deployment_state.json`.
 
 ### Data Flow
 
@@ -53,6 +60,8 @@ The process of retrieving and verifying a block hash is as follows:
 3.  **Commit**: The `LZBlockRelay` contract receives the response from LayerZero and commits the block hash to the `BlockOracle`.
 4.  **Broadcast**: The `LZBlockRelay` can optionally broadcast the block hash to other specified chains.
 5.  **Verify**: Once the block hash is confirmed, anyone can submit the RLP-encoded block header to the `HeaderVerifier` to extract the state root and other data.
+
+The Chainlink and native rails commit the same block on their own; the oracle confirms it once its threshold is met.
 
 ## 4. Usage
 
@@ -113,54 +122,35 @@ verifier.submit_block_header(oracle_address, encoded_header)
 ### Ethereum Mainnet
 
 -   **`MainnetBlockView`**: `0xb10cface00696B1390875DB2a0113B3ab99752a4`
+-   **`MainnetViewOracle`**: `0xE6E4b38d6B4c659a832d6B38c45989C9EA38e584`
 
 ### All Other Chains
 
--   **`BlockOracle`**: `0xb10cface698eBbEeda6Fd1aC3e1687a8a3f5c5Df`
--   **`LZBlockRelay`**: `0xfacefeed69e0eb9dB6Ad8Cb0883fC45Df7561Dc2`
--   **`HeaderVerifier`**: `0xb10CdEc0dE69a227307053bEbBFd80864B71ec27`
+-   **`BlockOracle`**: `0x92C093c93D77d02A232228A3Cd0c734D8EaFCE01`
+-   **`LZBlockRelay`**: `0x33469c70fda0A73B5B06E9d857Ba396f869767A6`
+-   **`HeaderVerifier`**: `0x9Db4Bee041B8798049e7D598C38287Cc1A8A9E84`
+-   **`ChainlinkBlockRelay`**: `0xee63829A17ABe779Bfed08769B8e2D4c5578066D` (chains with CCIP)
 
 ### Supported Chains
 
 The Curve Block Oracle is deployed on the following chains:
 
--   Ethereum
--   Optimism
--   XDC
--   BSC
--   Gnosis
--   Polygon
--   Sonic
--   XLayer
--   TAC
--   Fantom
--   Fraxtal
--   Hyperliquid
--   Moonbeam
--   Kava
--   Mantle
--   Base
--   Arbitrum
--   Celo
--   Avalanche
--   Ink
--   Plume
--   Taiko
--   Corn
--   Aurora
+Ethereum, Arbitrum, Arc, Aurora, Avalanche, Base, BSC, Celo, Etherlink, Fraxtal, Gnosis, Hyperliquid, Ink, Kava, Mantle, Monad, Optimism, Plasma, Plume, Polygon, Robinhood, Sonic, Stable, TAC, Taiko, Unichain, XDC, X Layer.
 
 ## 6. Security Model
 
 ### Trust Assumptions
 
--   **Curve DAO**: The Curve DAO controls the ownership of the oracle and the management of committers.
+-   **Owner**: Manages committers and thresholds. It is the Curve DAO: its cross-chain ownership agent (`0xdB087A84eE5b1480857e0Fd29C4c6ECC3FE47238`) owns the oracle and relays on every destination chain, its ownership agent (`0x40907540d8a6C65c637785e8f8B742ae6b0b9968`) the relays on Ethereum, so every change is a DAO vote.
 -   **LayerZero**: LayerZero is trusted for message delivery and the `lzRead` functionality.
+-   **Chainlink and native bridges**: The CRE workflow with CCIP, and each chain's own bridge, are trusted for the votes they deliver.
 -   **Threshold Security**: The system requires a threshold of committers to agree on a block hash before it is confirmed.
--   **Chain Security**: The overall security of the system is dependent on the security of the least secure supported chain.
+-   **Chain Security**: Chains exchange hashes only inside their island, a different one on each rail (`scripts/deployment/config.ipynb`), so a compromised chain reaches only its own island.
 
 ### Current Configuration
 
--   **Threshold**: 1 committer (with `LZBlockRelay` as the sole committer).
+-   **Committers**: `LZBlockRelay`, `ChainlinkBlockRelay`, the chain's native committer where there is one, and the emergency DAO multisig.
+-   **Threshold**: 2 where at least two rails reach the chain; 1 on Kava, TAC, Taiko and Aurora, which a single rail reaches.
 -   **Read-Enabled Chains**: Can query Ethereum directly.
 -   **Non-Read-Enabled Chains**: Rely on broadcasts from read-enabled chains.
 
@@ -181,7 +171,7 @@ The Curve Block Oracle is deployed on the following chains:
     cost increase to every response that leaves change, ~51k at the 100k cap.
 -   **Broadcast Receive**: 150,000 gas per chain (LayerZero `lzReceive`), about 1.5x the ~100k
     measured on Ethereum. Monad charges more for cold reads (~138k measured for the relay alone),
-    so send it 200,000.
+    so send it 200,000. Polygon charges ~11k for each committer and has four, so send it 250,000.
 -   **CCIP Receive**: 150,000 gas on every destination, see below.
 -   **Header Size**: Headers must be under 1024 bytes.
 
