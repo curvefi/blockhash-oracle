@@ -112,7 +112,7 @@
         const STALE_AFTER = 2 * FREQUENCY; // the keeper alerts at two frequencies
         const BLOCK_TIME = 12;
 
-        // From curve-burners-infra tenderly/blockhash_oracle_keeper/actions/config.ts (LZ_ISLANDS, CCIP_ISLANDS, NATIVE, CHAINS[*].symbol, LOW_BALANCE)
+        // From curve-burners-infra tenderly/blockhash_oracle_keeper/actions/config.ts (LZ_ISLANDS, CCIP_ISLANDS, CHAINS[*].symbol, LOW_BALANCE)
         const LZ_ISLANDS = [
             ['arbitrum', 'monad', 'unichain', 'sonic', 'ink', 'mantle'],
             ['avalanche', 'plasma', 'etherlink', 'xlayer', 'hyperliquid', 'plumephoenix', 'robinhood', 'stable'],
@@ -129,14 +129,17 @@
             ['optimism'],
             ['polygon'],
         ];
-        const NATIVE = ['taiko'];
         const SYMBOL = {
             ethereum: 'ETH', arbitrum: 'ETH', arc: 'USDC', avalanche: 'AVAX', base: 'ETH', bsc: 'BNB', celo: 'CELO',
             etherlink: 'XTZ', fraxtal: 'FRAX', gnosis: 'xDAI', hyperliquid: 'HYPE', ink: 'ETH', mantle: 'MNT',
             monad: 'MON', optimism: 'ETH', plasma: 'XPL', plumephoenix: 'PLUME', polygon: 'POL', robinhood: 'ETH',
-            sonic: 'S', stable: 'gUSDT', unichain: 'ETH', xdc: 'XDC', xlayer: 'OKB', kava: 'KAVA', tac: 'TAC', taiko: 'ETH',
+            sonic: 'S', stable: 'gUSDT', unichain: 'ETH', xdc: 'XDC', xlayer: 'OKB', kava: 'KAVA', tac: 'TAC', taiko: 'ETH', aurora: 'ETH',
         };
-        const LOW_BALANCE = { avalanche: '1.5', bsc: '0.012', arbitrum: '0.003', optimism: '0.0022', base: '0.0009', polygon: '11', taiko: '0.00008' };
+        const LOW_BALANCE = {
+            avalanche: '1.5', bsc: '0.012', arbitrum: '0.003', optimism: '0.0022', base: '0.0009', polygon: '11', taiko: '0.00008',
+            aurora: '0.0002', unichain: '0.00003', ink: '0.00003', mantle: '0.3', celo: '1.2', xlayer: '0.00012', fraxtal: '0.12',
+            sonic: '0.06', ethereum: '0.005',
+        };
 
         // chains.json's public RPC for these refuses a browser (checked 2026-12-07); these are tried first, in order
         const RPC_OVERRIDES = {
@@ -150,6 +153,7 @@
             ethereum: 'https://etherscan.io',
             arbitrum: 'https://arbiscan.io',
             arc: 'https://explorer.arc.io',
+            aurora: 'https://explorer.aurora.dev',
             avalanche: 'https://snowscan.xyz',
             base: 'https://basescan.org',
             bsc: 'https://bscscan.com',
@@ -188,6 +192,7 @@
             ArbitrumBlockCommitter: 'native committer', ArbitrumBlockSender: 'native sender',
             GnosisBlockCommitter: 'native committer', GnosisBlockSender: 'native sender',
             PolygonBlockCommitter: 'native committer', PolygonBlockSender: 'native sender', ArbitrumTokenBlockSender: 'native sender', AuroraBlockCommitter: 'native committer',
+            BlockhashRequestHub: 'request hub',
         };
 
         const ORACLE_ABI = [
@@ -247,6 +252,11 @@
             return island ? { hub: island[0], isHub: island[0] === name } : null;
         }
 
+        // A chain has a native vote when its record holds a committer of the chain's own
+        function hasNative(contracts) {
+            return Object.keys(contracts).some(key => COMMITTER_NAMES[key] === 'native');
+        }
+
         function classify(ageSeconds) {
             if (ageSeconds == null) return 'unknown';
             if (ageSeconds < FREQUENCY) return 'fresh';
@@ -265,7 +275,7 @@
                 name,
                 lz: islandOf(LZ_ISLANDS, name),
                 ccip: islandOf(CCIP_ISLANDS, name),
-                native: NATIVE.includes(name),
+                native: hasNative(contracts),
                 symbol: SYMBOL[name] || '',
                 lowMark: LOW_BALANCE[name] || null,
             };
@@ -487,7 +497,7 @@
                 for (let i = 0; i < 8; i++) row.insertCell();
                 row.cells[0].textContent = name;
                 row.cells[7].innerHTML = contractsCell(name, deployments[name]);
-                results[name] = { lz: islandOf(LZ_ISLANDS, name), ccip: islandOf(CCIP_ISLANDS, name), native: NATIVE.includes(name) };
+                results[name] = { lz: islandOf(LZ_ISLANDS, name), ccip: islandOf(CCIP_ISLANDS, name), native: hasNative(deployments[name]) };
                 row.cells[5].innerHTML = fedByCell(results[name]);
                 renderRow(name);
             }
@@ -501,7 +511,9 @@
                 document.getElementById('mainnet-block').textContent = ethState.head.toLocaleString();
                 document.getElementById('mainnet-time').innerHTML = `<small>${esc(new Date(ethState.headTime * 1000).toLocaleString())}</small>`;
                 if (ethState.keeperBalance != null) {
-                    document.getElementById('keeper').innerHTML += ` <small>${formatCoin(ethState.keeperBalance, 'ETH')}</small>`;
+                    const balance = ethState.keeperBalance, lowMark = LOW_BALANCE.ethereum;
+                    const low = balance.lt(ethers.utils.parseEther(lowMark));
+                    document.getElementById('keeper').innerHTML += ' ' + balanceCell({ rpc: ethState.rpc, balance, symbol: SYMBOL.ethereum, lowMark, low });
                 }
             }
 
